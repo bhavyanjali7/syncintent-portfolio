@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SyncIntent portfolio</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20380%20450%22%20fill%3D%22%23ffffff%22%3E%3Cg%20transform%3D%22translate%280%2C450%29%20scale%280.1%2C-0.1%29%22%3E%3Cpath%20d%3D%22M1290%203759%20c-171%20-25%20-330%20-107%20-461%20-238%20-176%20-176%20-260%20-394%20-246%20-636%2021%20-355%20254%20-652%20592%20-754%2067%20-20%20230%20-42%20240%20-32%203%202%206%20358%206%20790%201%20432%204%20773%206%20756%2015%20-110%2079%20-266%20147%20-360%20119%20-165%20296%20-284%20492%20-331%2092%20-22%20285%20-22%20378%200%20350%2084%20616%20387%20643%20735%20l6%2081%20-874%20-1%20c-481%20-1%20-899%20-5%20-929%20-10z%22/%3E%3Cpath%20d%3D%22M1640%202403%20l0%20-510%2083%20-6%20c145%20-11%20297%20-60%20439%20-142%2043%20-25%2080%20-45%2083%20-45%203%200%205%20227%205%20504%20l0%20505%20-42%205%20c-24%203%20-68%208%20-98%2011%20-135%2014%20-332%2090%20-447%20172%20l-23%2015%200%20-509z%22/%3E%3Cpath%20d%3D%22M2469%201714%20c-1%20-521%20-4%20-785%20-10%20-759%20-41%20175%20-78%20263%20-154%20370%20-241%20339%20-720%20447%20-1085%20243%20-235%20-131%20-402%20-387%20-426%20-654%20l-7%20-74%20887%200%20c974%200%20963%20-1%201112%2061%20460%20191%20653%20747%20409%201184%20-129%20232%20-387%20399%20-649%20421%20l-76%207%20-1%20-799z%22/%3E%3C/g%3E%3C/svg%3E">
+<meta name="claude:search" content="An award-style, black-and-white interactive portfolio website for the startup SyncIntent, tagline Good skills need good company. A counting preloader splits open onto thousands of particles that spell the name, scatter from the cursor and fold into a spinning globe on scroll, followed by scroll-lit manifesto text, a circle-wipe vision and mission, rolling-digit stats and three project cards that expand into short visual case studies. Feels like an Awwwards site of the day, with smooth scrolling, a custom cursor, text scrambles and film grain.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--dim:rgba(255,255,255,.58);--line:rgba(255,255,255,.18)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+html{scroll-padding-top:0}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+::selection{background:#fff;color:#000}
+.syne{font-family:Syne,"Arial Black",sans-serif}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:max(16px,4vw)}
+.band{padding-block:clamp(80px,11vw,180px)}
+.label{font-size:15px;color:var(--dim);margin:0 0 22px;display:flex;gap:10px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block;flex:none}
+.mask{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.mask > span{display:inline-block}
+h2{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(40px,6.4vw,96px);line-height:.95;letter-spacing:-.045em;margin:0}
+
+/* grain + cursor */
+.grain{position:fixed;inset:-100%;width:300%;height:300%;pointer-events:none;z-index:90;opacity:.06;animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
+.cur{position:fixed;left:0;top:0;z-index:99;pointer-events:none;display:grid;place-items:center;border-radius:50%;font:600 13px "Instrument Sans",sans-serif;white-space:nowrap}
+@media(pointer:coarse){.cur{display:none}}
+
+/* preloader */
+.pre{position:fixed;inset:0;z-index:80;pointer-events:none}
+.pre .half{position:absolute;left:0;right:0;height:50.5%;background:#000}
+.pre .half.t{top:0;border-bottom:1px solid var(--line)}
+.pre .half.b{bottom:0}
+.pre .num{position:absolute;left:max(16px,4vw);bottom:max(16px,3vw);font:800 clamp(96px,22vw,320px)/.8 Syne,sans-serif;letter-spacing:-.06em;z-index:2}
+.pre .meta{position:absolute;top:max(20px,3vw);left:max(16px,4vw);right:max(16px,4vw);display:flex;justify-content:space-between;font-size:15px;z-index:2}
+.pre .meter{position:absolute;left:0;top:50%;height:1px;width:100%;background:#fff;transform-origin:0 50%;z-index:2}
+.pre .tag{position:absolute;right:max(16px,4vw);bottom:max(20px,3vw);font-size:clamp(22px,3vw,40px);z-index:2;text-align:right}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:40;mix-blend-mode:difference}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-.02em}
+.links{display:flex;gap:clamp(14px,3vw,36px)}
+.links a{text-decoration:none;font-size:15px;padding:10px 0;font-weight:500}
+.bar{position:fixed;bottom:0;left:0;right:0;height:3px;background:#fff;transform-origin:0 50%;z-index:41;mix-blend-mode:difference}
+
+/* hero */
+.hero{position:relative;height:240vh}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.hk{position:absolute;top:96px;left:max(16px,4vw);right:max(16px,4vw);display:flex;justify-content:space-between;gap:16px;font-size:15px;color:var(--dim);pointer-events:none}
+.hb{position:absolute;left:max(16px,4vw);right:max(16px,4vw);bottom:clamp(20px,4vw,48px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;pointer-events:none}
+.htag{font-size:clamp(40px,6vw,92px);line-height:.95;margin:0;max-width:11ch}
+.htag .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-right:.2em}
+.htag .w span{display:inline-block}
+.scrollcue{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:14px;color:var(--dim)}
+.scrollcue .ln{width:1px;height:64px;background:var(--line);overflow:hidden;position:relative}
+.scrollcue .ln span{position:absolute;left:0;top:0;width:1px;height:50%;background:#fff}
+.gcap{position:absolute;left:0;right:0;bottom:12%;text-align:center;font-size:clamp(28px,4vw,56px);pointer-events:none}
+.hint{position:absolute;top:50%;right:max(16px,4vw);writing-mode:vertical-rl;font-size:13px;color:var(--dim);pointer-events:none}
+
+/* marquee */
+.marq{overflow:hidden;border-block:1px solid var(--line);padding-block:clamp(18px,3vw,30px)}
+.marq .track{display:flex;width:max-content}
+.marq b{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(44px,8vw,120px);line-height:1;letter-spacing:-.04em;white-space:nowrap;padding-right:.45em}
+.marq b.o{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.marq i{font-family:"Instrument Serif",serif;font-size:clamp(44px,8vw,120px);line-height:1;white-space:nowrap;padding-right:.45em}
+
+/* manifesto */
+.mani .txt{font-family:Syne,sans-serif;font-weight:700;font-size:clamp(32px,5.2vw,80px);line-height:1.04;letter-spacing:-.035em;margin:0;max-width:20ch}
+.mani .txt .serif{font-weight:400;letter-spacing:-.01em}
+.mani .w{display:inline-block;margin-right:.24em}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.stat{padding:30px 16px 0 0;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat + .stat{padding-left:22px}
+.odo{display:flex;font:800 clamp(48px,7vw,112px)/1 Syne,sans-serif;letter-spacing:-.05em;height:1em;overflow:hidden}
+.odo .col{display:inline-block;height:1em;overflow:hidden}
+.odo .col span{display:flex;flex-direction:column}
+.odo .col i{font-style:normal;height:1em;display:block}
+.stat p{color:var(--dim);font-size:15px;margin:14px 0 0}
+
+/* vision / mission */
+.vm{position:relative;height:340vh}
+.vm .stage{display:grid;place-items:center}
+.layer{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:96px max(16px,6vw) 48px}
+.layer.wht{background:#fff;color:#000}
+.layer .pill{align-self:flex-start;display:inline-flex;gap:10px;align-items:center;padding:8px 16px;border:1px solid currentColor;border-radius:999px;font-size:15px;margin-bottom:28px}
+.layer p{font-family:Syne,sans-serif;font-weight:700;font-size:clamp(30px,4.8vw,76px);line-height:1.05;letter-spacing:-.035em;margin:0;max-width:22ch}
+.layer p .w{display:inline-block;margin-right:.24em}
+.layer h3{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(28px,3vw,44px);margin:0 0 18px;line-height:1}
+
+/* principles list */
+.rows{border-bottom:1px solid var(--line)}
+.row{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;border-top:1px solid var(--line);padding:clamp(22px,3vw,40px) 4px;overflow:hidden;cursor:default}
+.row .fl{position:absolute;inset:0;background:#fff;transform-origin:0 50%;z-index:0}
+.row > *:not(.fl){position:relative;z-index:1}
+.row b{font:800 clamp(28px,4.2vw,64px)/1 Syne,sans-serif;letter-spacing:-.04em}
+.row span{font-size:clamp(17px,1.5vw,21px)}
+
+/* work */
+.workhead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
+.workhead p{color:var(--dim);margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;perspective:1400px}
+.card{position:relative;display:flex;flex-direction:column;text-align:left;border:1px solid var(--ink);border-radius:28px;padding:24px;min-height:540px;overflow:hidden;background:#000;color:#fff;cursor:none;width:100%;transform-style:preserve-3d}
+@media(pointer:coarse){.card{cursor:pointer}}
+.card .fill{position:absolute;inset:0;background:#fff;transform-origin:50% 100%;z-index:0}
+.card > *:not(.fill){position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid currentColor;border-radius:999px;font-size:14px;white-space:nowrap}
+.glyph{height:210px;margin:20px 0;display:flex;align-items:center;justify-content:center}
+.glyph svg{height:100%;width:auto;overflow:visible}
+.card h3{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(28px,2.6vw,38px);line-height:1;letter-spacing:-.035em;margin:0 0 10px}
+.card .line{font-family:"Instrument Serif",serif;font-style:italic;font-size:23px;line-height:1.15;margin:0}
+.card .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:22px}
+.card .num{font:800 30px/1 Syne,sans-serif}
+.card .num small{display:block;font:500 14px "Instrument Sans",sans-serif;opacity:.7;margin-top:4px}
+.arrow{width:52px;height:52px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;flex:none}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:1px solid var(--ink);text-decoration:none;font-weight:600;font-size:16px}
+.btn.solid{background:var(--ink);color:#000}
+
+/* case study */
+.scrim{position:fixed;inset:0;background:#000;z-index:50}
+.panel{position:fixed;inset:12px;z-index:51;background:#000;border:1px solid var(--ink);overflow:hidden;display:flex;flex-direction:column}
+.panel .scroll{overflow-y:auto;overflow-x:hidden;flex:1;overscroll-behavior:contain}
+.close{position:absolute;top:16px;right:16px;z-index:3;width:52px;height:52px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center}
+.pin{padding:clamp(28px,5vw,64px) clamp(20px,5vw,64px)}
+.ph{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ph h1{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(44px,7.5vw,112px);line-height:.92;letter-spacing:-.045em;margin:18px 0 14px}
+.ph .line{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(24px,2.8vw,36px);line-height:1.1;margin:0;max-width:20ch}
+.ba{position:relative;height:300px;border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.ba .bit{position:absolute;left:50%;top:50%;padding:8px 14px;border:1px solid #fff;border-radius:999px;font-size:14px;white-space:nowrap;background:#000}
+.ba .one{position:absolute;left:50%;top:50%;padding:16px 26px;border-radius:999px;background:#fff;color:#000;font:800 clamp(18px,2vw,24px)/1 Syne,sans-serif;white-space:nowrap}
+.toggle{position:absolute;left:16px;bottom:16px;display:flex;border:1px solid #fff;border-radius:999px;padding:4px;z-index:2;background:#000}
+.toggle button{position:relative;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;min-height:36px}
+.toggle .knob{position:absolute;inset:0;background:#fff;border-radius:999px}
+.toggle button.on{color:#000}
+.toggle button span{position:relative}
+.pstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px;border-block:1px solid var(--line)}
+.pstats div{padding:22px 16px 22px 0}
+.pstats div + div{padding-left:20px;border-left:1px solid var(--line)}
+.pstats .odo{font-size:clamp(36px,5vw,68px)}
+.pstats p{color:var(--dim);font-size:15px;margin:8px 0 0}
+.sec h4{font-family:Syne,sans-serif;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;margin:48px 0 20px;line-height:1.1}
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.feat{border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:28px;min-height:170px;cursor:default}
+.feat svg{width:40px;height:40px}
+.feat b{font-family:Syne,sans-serif;font-size:19px;line-height:1.15}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.step{display:flex;align-items:center;gap:10px}
+.step span{padding:12px 18px;border:1px solid var(--ink);border-radius:999px;font-weight:500;font-size:16px;display:inline-block}
+.step:last-child span{background:#fff;color:#000}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{padding:10px 16px;border:1px solid var(--line);border-radius:999px;font-weight:500}
+.pend{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
+
+/* contact + footer */
+.contact h2{font-size:clamp(56px,12.5vw,210px);line-height:.86;letter-spacing:-.055em}
+.contact h2 .l{display:inline-block;cursor:default}
+.intro{color:var(--dim);max-width:44ch;margin:28px 0 0;font-size:19px}
+.mail{display:inline-flex;align-items:center;gap:14px;margin-top:36px;font-size:clamp(22px,3vw,40px);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:6px;font-weight:700}
+.giant{position:relative;font:800 min(18.5vw,300px)/.8 Syne,sans-serif;letter-spacing:-.06em;white-space:nowrap;padding-top:40px;padding-bottom:.2em;user-select:none}
+.giant .o{color:transparent;-webkit-text-stroke:1.5px #fff}
+.giant .f{position:absolute;left:0;top:40px}
+footer .bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:24px 32px;color:var(--dim);font-size:15px;border-top:1px solid var(--line)}
+
+@media(max-width:1000px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(3){padding-left:0}
+  .stat:nth-child(n+3){padding-top:40px}
+}
+@media(max-width:820px){
+  .ph,.row{grid-template-columns:minmax(0,1fr)}
+  .row{gap:8px}
+  .hint{display:none}
+}
+@media(max-width:620px){
+  .links a:not(:last-child){display:none}
+  .cards{grid-template-columns:minmax(0,1fr)}
+  .card{min-height:0}
+  .pstats{grid-template-columns:minmax(0,1fr)}
+  .pstats div + div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .panel{inset:0;border:0}
+  .ba{height:260px}
+  .hb{flex-direction:column;align-items:flex-start}
+  .scrollcue{display:none}
+  .hk span:last-child{display:none}
+}
+@media(prefers-reduced-motion:reduce){.grain{animation:none}}
+</style>
+</head>
+<body>
+<div id="root">
+  <div class="wrap" style="padding-top:160px">
+    <h1 class="syne" style="font-size:min(16vw,200px);line-height:.9;letter-spacing:-.05em;margin:0">SyncIntent</h1>
+    <p class="serif" style="font-size:clamp(32px,5vw,64px);margin:16px 0 0">Good skills need good company.</p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@11.11.17/dist/framer-motion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const { useState, useEffect, useRef, useContext, createContext } = React;
+const { motion, AnimatePresence, MotionConfig, useScroll, useSpring, useInView, useTransform, animate, useMotionValue, useVelocity, useMotionValueEvent } = Motion;
+const html = htm.bind(React.createElement);
+const ease = [0.22, 1, 0.36, 1];
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE = matchMedia('(pointer: fine)').matches;
+let lenis = null;
+
+/* ================= content ================= */
+const TAGLINE = 'Good skills need good company.';
+const VISION = 'A world where every skilled person has the right people and the right tools around them to do their best work.';
+const MISSION = 'We build simple, connected platforms that bring people, data and work into one place, so institutions and teams spend less time managing and more time growing.';
+const MANIFESTO = 'We turn *spreadsheets,* *forms* and *chat* *threads* into platforms people actually use. One place. Every role. Reports in a click.';
+
+const PROJECTS = [
+  { id: 'cdc-explorer', name: 'CDC Explorer', glyph: 'compass', status: 'Live',
+    line: 'A whole campus’s career readiness, in one portal.', headline: ['2,208', 'verified users'],
+    stats: [['2,208', 'verified accounts'], ['2,186', 'students'], ['22', 'staff and admins']],
+    before: ['Spreadsheets', 'Manual forms', 'ERP portal', 'Score sheets', 'Internship lists'],
+    feats: [['compass', 'Track enrolment'], ['chart', 'Readiness scores'], ['folder', 'Projects and internships'], ['link', 'Live ERP records']],
+    flow: ['Sign in', 'Pick a track', 'Check readiness', 'Apply to drives'],
+    stack: ['React', 'FastAPI', 'PostgreSQL', 'Google OAuth', 'Google Sheets sync'] },
+  { id: 'project-tracker', name: 'HITAM Project Tracker', glyph: 'grid', status: 'Live',
+    line: 'Live industry projects, tracked hour by hour.', headline: ['2', 'industry partners'],
+    stats: [['2', 'partner workspaces'], ['3', 'user roles'], ['4', 'one-click reports']],
+    before: ['Spreadsheets', 'Chat updates', 'Meeting notes', 'Attendance sheets', 'Blocker emails'],
+    feats: [['clock', 'Hourly work logs'], ['doc', 'Meeting minutes'], ['flag', 'Blocker tracking'], ['down', 'PDF and CSV exports']],
+    flow: ['Log hours', 'Post standup', 'Share minutes', 'Export report'],
+    stack: ['Vue 3', 'FastAPI', 'PostgreSQL', 'Supabase', 'Render'] },
+  { id: 'fixly-erp', name: 'Fixly Services ERP', glyph: 'kanban', status: 'Built',
+    line: 'Sprints, people and reports in one command centre.', headline: ['15+', 'role types'],
+    stats: [['14-day', 'sprints'], ['15+', 'role types'], ['5', 'connected hubs']],
+    before: ['Sprint board', 'Standup app', 'Attendance sheet', 'Meeting docs', 'Exec summaries'],
+    feats: [['bolt', 'Scrum sprints'], ['check', 'QA approvals'], ['cal', 'Attendance'], ['doc', 'Executive PDFs']],
+    flow: ['User story', 'In progress', 'QA review', 'Approved'],
+    stack: ['Vue 3', 'FastAPI', 'PostgreSQL', 'Supabase', 'Google OAuth'] }
+];
+
+const PRINCIPLES = [
+  ['One place, not five', 'Scattered tools become one source of truth.'],
+  ['Built around roles', 'Everyone sees exactly what their job needs.'],
+  ['Reports in a click', 'Live data, ready for leadership.'],
+  ['Shipped and used', 'Real platforms with real users.']
+];
+
+/* ================= small pieces ================= */
+const SHAPES = {
+  compass: ['M24 4a20 20 0 1 0 0.01 0', 'M31 17l-4 10-10 4 4-10z'],
+  chart: ['M6 42h36', 'M12 36V24', 'M22 36V14', 'M32 36V20', 'M42 36V8'],
+  folder: ['M4 12h14l4 5h22v25H4z', 'M4 22h40'],
+  link: ['M20 28l8-8', 'M17 21l-5 5a7 7 0 0 0 10 10l5-5', 'M31 27l5-5a7 7 0 0 0-10-10l-5 5'],
+  clock: ['M24 4a20 20 0 1 0 0.01 0', 'M24 12v12l8 6'],
+  flag: ['M10 44V6', 'M10 8h26l-6 9 6 9H10'],
+  down: ['M24 6v26', 'M14 22l10 10 10-10', 'M8 42h32'],
+  check: ['M24 4a20 20 0 1 0 0.01 0', 'M15 24l6 6 12-13'],
+  cal: ['M6 10h36v32H6z', 'M6 20h36', 'M16 4v10', 'M32 4v10', 'M14 28h6', 'M28 28h6', 'M14 35h6'],
+  doc: ['M12 4h18l8 8v32H12z', 'M30 4v8h8', 'M18 24h14', 'M18 32h14'],
+  bolt: ['M28 4 10 28h14l-4 16 18-24H24z']
+};
+const Icon = ({ k }) => html`<svg viewBox="0 0 48 48" aria-hidden="true">
+  ${SHAPES[k].map((d, i) => html`<${motion.path} key=${i} d=${d} fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
+    initial=${{ pathLength: 0 }} whileInView=${{ pathLength: 1 }} viewport=${{ once: true }} transition=${{ duration: 1.1, ease, delay: 0.3 + i * 0.12 }} />`)}
+</svg>`;
+const Arrow = ({ size = 18 }) => html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+const Logo = () => html`<svg height="32" viewBox="0 0 380 450" fill="currentColor" aria-hidden="true"><g transform="translate(0,450) scale(0.1,-0.1)"><path d="M1290 3759 c-171 -25 -330 -107 -461 -238 -176 -176 -260 -394 -246 -636 21 -355 254 -652 592 -754 67 -20 230 -42 240 -32 3 2 6 358 6 790 1 432 4 773 6 756 15 -110 79 -266 147 -360 119 -165 296 -284 492 -331 92 -22 285 -22 378 0 350 84 616 387 643 735 l6 81 -874 -1 c-481 -1 -899 -5 -929 -10z"/><path d="M1640 2403 l0 -510 83 -6 c145 -11 297 -60 439 -142 43 -25 80 -45 83 -45 3 0 5 227 5 504 l0 505 -42 5 c-24 3 -68 8 -98 11 -135 14 -332 90 -447 172 l-23 15 0 -509z"/><path d="M2469 1714 c-1 -521 -4 -785 -10 -759 -41 175 -78 263 -154 370 -241 339 -720 447 -1085 243 -235 -131 -402 -387 -426 -654 l-7 -74 887 0 c974 0 963 -1 1112 61 460 191 653 747 409 1184 -129 232 -387 399 -649 421 l-76 7 -1 -799z"/></g></svg>`;
+
+/* masked line reveal */
+const Mask = ({ children, delay = 0, className = '' }) => {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, amount: 0.3 });
+  return html`<span ref=${ref} className=${'mask ' + className}>
+    <${motion.span} initial=${{ y: '110%', rotate: 3 }} animate=${inView ? { y: '0%', rotate: 0 } : { y: '110%', rotate: 3 }} transition=${{ duration: 1.1, ease, delay }}>${children}</${motion.span}></span>`;
+};
+
+/* text scramble on hover / on view */
+const GLYPHS = '!<>-_/[]{}=+*^?#01';
+const Scramble = ({ text, auto = false, className }) => {
+  const [out, setOut] = useState(text);
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, amount: 0.8 });
+  const run = () => {
+    if (REDUCE) return;
+    let f = 0; const total = 18;
+    const id = setInterval(() => {
+      f++;
+      setOut(text.split('').map((c, i) => (c === ' ' || i < (f / total) * text.length) ? c : GLYPHS[(Math.random() * GLYPHS.length) | 0]).join(''));
+      if (f >= total) { clearInterval(id); setOut(text); }
+    }, 32);
+  };
+  useEffect(() => { if (auto && inView) run(); }, [inView]);
+  return html`<span ref=${ref} className=${className} onPointerEnter=${run} aria-label=${text}><span aria-hidden="true">${out}</span></span>`;
+};
+
+/* rolling odometer digits */
+const Odo = ({ value, delay = 0 }) => {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, amount: 0.6 });
+  return html`<span ref=${ref} className="odo" aria-label=${value}>
+    ${value.split('').map((ch, i) => /\d/.test(ch)
+      ? html`<span className="col" key=${i} aria-hidden="true"><${motion.span} initial=${{ y: '0%' }} animate=${{ y: inView ? `-${(+ch + 10) * (100 / 20)}%` : '0%' }}
+          transition=${{ duration: 2 + i * 0.15, ease, delay: delay + i * 0.06 }}>
+          ${[...Array(20)].map((_, d) => html`<i key=${d}>${d % 10}</i>`)}</${motion.span}></span>`
+      : html`<span key=${i} aria-hidden="true">${ch}</span>`)}
+  </span>`;
+};
+
+/* magnetic wrapper */
+const Magnetic = ({ children, strength = 0.35 }) => {
+  const ref = useRef(null);
+  const x = useSpring(0, { stiffness: 200, damping: 14 }), y = useSpring(0, { stiffness: 200, damping: 14 });
+  const move = e => {
+    if (e.pointerType !== 'mouse') return;
+    const r = ref.current.getBoundingClientRect();
+    x.set((e.clientX - r.left - r.width / 2) * strength); y.set((e.clientY - r.top - r.height / 2) * strength);
+  };
+  return html`<${motion.div} ref=${ref} style=${{ x, y, display: 'inline-block' }} onPointerMove=${move} onPointerLeave=${() => { x.set(0); y.set(0); }}>${children}</${motion.div}>`;
+};
+
+const useTilt = (max = 10) => {
+  const rx = useSpring(0, { stiffness: 180, damping: 18 }), ry = useSpring(0, { stiffness: 180, damping: 18 });
+  return {
+    style: { rotateX: rx, rotateY: ry },
+    onPointerMove: e => {
+      if (e.pointerType !== 'mouse') return;
+      const r = e.currentTarget.getBoundingClientRect();
+      ry.set(((e.clientX - r.left) / r.width - 0.5) * max * 2); rx.set(-((e.clientY - r.top) / r.height - 0.5) * max * 2);
+    },
+    onPointerLeave: () => { rx.set(0); ry.set(0); }
+  };
+};
+
+/* ================= cursor ================= */
+const Cursor = () => {
+  const x = useMotionValue(-200), y = useMotionValue(-200);
+  const sx = useSpring(x, { stiffness: 600, damping: 40, mass: 0.5 }), sy = useSpring(y, { stiffness: 600, damping: 40, mass: 0.5 });
+  const [label, setLabel] = useState(null);
+  const [hot, setHot] = useState(false);
+  useEffect(() => {
+    if (!FINE) return;
+    const mv = e => {
+      x.set(e.clientX); y.set(e.clientY);
+      const t = e.target.closest ? e.target.closest('[data-cursor]') : null;
+      setLabel(t ? t.getAttribute('data-cursor') : null);
+      setHot(!!(e.target.closest && e.target.closest('a,button,.row,.feat')));
+    };
+    let lx = -1, ly = -1;
+    const track = e => { lx = e.clientX; ly = e.clientY; };
+    const sc = () => { if (lx < 0) return; const el = document.elementFromPoint(lx, ly); if (el) mv({ clientX: lx, clientY: ly, target: el }); };
+    addEventListener('pointermove', mv); addEventListener('pointermove', track); addEventListener('scroll', sc, { passive: true });
+    return () => { removeEventListener('pointermove', mv); removeEventListener('pointermove', track); removeEventListener('scroll', sc); };
+  }, []);
+  const size = label ? 96 : hot ? 56 : 12;
+  return html`<${motion.div} className="cur" aria-hidden="true"
+    style=${{ x: sx, y: sy, translateX: '-50%', translateY: '-50%', mixBlendMode: label ? 'normal' : 'difference' }}
+    animate=${{ width: size, height: size, backgroundColor: label ? '#000' : '#fff', borderColor: '#fff' }}
+    transition=${{ type: 'spring', stiffness: 400, damping: 30 }}>
+    <${AnimatePresence}>${label && html`<${motion.span} key=${label} style=${{ color: '#fff', border: '1px solid #fff', borderRadius: '50%', width: '100%', height: '100%', display: 'grid', placeItems: 'center' }}
+      initial=${{ opacity: 0, scale: 0.5 }} animate=${{ opacity: 1, scale: 1 }} exit=${{ opacity: 0 }}>${label}</${motion.span}>`}</${AnimatePresence}>
+  </${motion.div}>`;
+};
+
+/* film grain: one static noise tile, moved by CSS */
+const Grain = () => {
+  const ref = useRef(null);
+  useEffect(() => {
+    const c = document.createElement('canvas'); c.width = c.height = 180;
+    const g = c.getContext('2d'); const d = g.createImageData(180, 180);
+    for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+    g.putImageData(d, 0, 0);
+    ref.current.style.backgroundImage = `url(${c.toDataURL()})`;
+  }, []);
+  return html`<div className="grain" ref=${ref} aria-hidden="true"></div>`;
+};
+
+/* ================= preloader ================= */
+const Preloader = ({ onDone }) => {
+  const [n, setN] = useState(0);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (REDUCE) { onDone(); setOpen(true); return; }
+    const c = animate(0, 100, { duration: 2.2, ease: [0.65, 0, 0.35, 1], onUpdate: v => setN(Math.round(v)),
+      onComplete: () => setTimeout(() => { setOpen(true); onDone(); }, 150) });
+    return () => c.stop();
+  }, []);
+  const out = { duration: 1.1, ease: [0.76, 0, 0.24, 1] };
+  return html`<${AnimatePresence}>${!open && html`<div className="pre" key="pre">
+    <${motion.div} className="half t" exit=${{ y: '-100%' }} transition=${out} />
+    <${motion.div} className="half b" exit=${{ y: '100%' }} transition=${out} />
+    <${motion.div} className="meta" exit=${{ opacity: 0 }} transition=${{ duration: 0.3 }}><b className="syne">SyncIntent</b><span>Loading the studio</span></${motion.div}>
+    <${motion.div} className="meter" style=${{ scaleX: n / 100 }} exit=${{ scaleY: 0 }} />
+    <${motion.div} className="num" exit=${{ y: '-30%', opacity: 0 }} transition=${{ duration: 0.5, ease }}>${n}</${motion.div}>
+    <${motion.div} className="tag serif" exit=${{ opacity: 0 }} transition=${{ duration: 0.3 }}>${TAGLINE}</${motion.div}>
+  </div>`}</${AnimatePresence}>`;
+};
+
+/* ================= nav ================= */
+const Nav = ({ ready }) => {
+  const { scrollY } = useScroll();
+  const [hide, setHide] = useState(false);
+  const last = useRef(0);
+  useMotionValueEvent(scrollY, 'change', v => { setHide(v > last.current && v > 300); last.current = v; });
+  return html`<${motion.nav} initial=${{ y: -100 }} animate=${{ y: ready && !hide ? 0 : -100 }} transition=${{ duration: 0.7, ease }}>
+    <div className="wrap">
+      <a className="logo syne" href="#top"><${motion.span} style=${{ display: 'flex' }} whileHover=${{ rotate: 180 }} transition=${{ duration: 0.6, ease }}><${Logo} /></${motion.span}> SyncIntent</a>
+      <div className="links">${[['About', '#about'], ['Vision', '#vision'], ['Work', '#work'], ['Contact', '#contact']].map(([t, h]) => html`<a key=${t} href=${h}><${Scramble} text=${t} /></a>`)}</div>
+    </div>
+  </${motion.nav}>`;
+};
+
+/* ================= hero: particles that spell the name, then fold into a globe ================= */
+const Particles = ({ progress, ready }) => {
+  const ref = useRef(null);
+  const go = useRef(false);
+  useEffect(() => { go.current = ready; }, [ready]);
+  useEffect(() => {
+    const c = ref.current, ctx = c.getContext('2d');
+    let W = 0, H = 0, P = [], raf, vis = true, mx = -9999, my = -9999, t0 = performance.now(), bt = 0;
+    const build = () => {
+      W = c.clientWidth; H = c.clientHeight;
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const o = document.createElement('canvas'); o.width = W; o.height = H;
+      const g = o.getContext('2d');
+      const two = W < 700;
+      const fs = two ? Math.min(W * 0.3, 200) : Math.min(W * 0.17, 270);
+      g.font = `800 ${fs}px Syne, "Arial Black", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff';
+      if (two) { g.fillText('Sync', W / 2, H * 0.36, W * 0.92); g.fillText('Intent', W / 2, H * 0.36 + fs * 0.92, W * 0.92); }
+      else g.fillText('SyncIntent', W / 2, H * 0.44, W * 0.92);
+      const img = g.getImageData(0, 0, W, H).data;
+      const gap = W < 600 ? 3 : W < 1100 ? 4 : 5;
+      const pts = [];
+      for (let y = 0; y < H; y += gap) for (let x = 0; x < W; x += gap) if (img[(y * W + x) * 4 + 3] > 140) pts.push([x, y]);
+      const old = P;
+      P = pts.map(([x, y], i) => {
+        const q = old[i];
+        return { hx: x, hy: y, x: q ? q.x : Math.random() * W, y: q ? q.y : Math.random() * H, vx: 0, vy: 0,
+          th: Math.random() * Math.PI * 2, ph: Math.acos(2 * Math.random() - 1), s: Math.random() < 0.12 ? 2.4 : 1.5, k: 0.02 + Math.random() * 0.035, o: Math.random() * 6.28 };
+      });
+      if (REDUCE) P.forEach(p => { p.x = p.hx; p.y = p.hy; });
+    };
+    const frame = now => {
+      raf = requestAnimationFrame(frame);
+      if (!vis) return;
+      const t = (now - t0) / 1000;
+      const e0 = Math.min(Math.max(progress.get(), 0), 1);
+      const e = e0 * e0 * (3 - 2 * e0);
+      const R = Math.min(W, H) * (W < 600 ? 0.36 : 0.32), cx = W / 2, cy = H * 0.47, f = R * 3.2, rot = t * 0.22 + e * 3;
+      const MR = W < 600 ? 70 : 120, MR2 = MR * MR;
+      ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#fff';
+      const live = go.current;
+      for (let i = 0; i < P.length; i++) {
+        const p = P[i];
+        let tx, ty, sz = 1, al = 1;
+        if (!live) { tx = p.x + Math.sin(t + p.o) * 0.4; ty = p.y + Math.cos(t + p.o) * 0.4; }
+        else {
+          const a = p.th + rot, sp = Math.sin(p.ph);
+          const X = sp * Math.cos(a) * R, Z = sp * Math.sin(a) * R, Y = Math.cos(p.ph) * R;
+          const sc = f / (f + Z);
+          const gx = cx + X * sc, gy = cy + Y * sc;
+          tx = p.hx + (gx - p.hx) * e + Math.sin(t * 1.4 + p.o) * 0.7;
+          ty = p.hy + (gy - p.hy) * e + Math.cos(t * 1.1 + p.o) * 0.7;
+          sz = 1 + e * (sc - 1) * 1.6; al = 1 - e * (1 - Math.min(1, Math.max(0.15, (sc - 0.72) * 1.8)));
+        }
+        p.vx += (tx - p.x) * p.k; p.vy += (ty - p.y) * p.k;
+        const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
+        if (d2 < MR2) { const d = Math.sqrt(d2) || 1, fo = (1 - d / MR) * 4.2; p.vx += dx / d * fo; p.vy += dy / d * fo; }
+        if (bt) { const bx = p.x - bt.x, by = p.y - bt.y, bd = Math.sqrt(bx * bx + by * by) || 1; const fo = Math.max(0, 1 - bd / 420) * 38; p.vx += bx / bd * fo; p.vy += by / bd * fo; }
+        p.vx *= 0.87; p.vy *= 0.87; p.x += p.vx; p.y += p.vy;
+        const s = p.s * sz;
+        if (al < 0.99) { ctx.globalAlpha = al; ctx.fillRect(p.x, p.y, s, s); ctx.globalAlpha = 1; }
+        else ctx.fillRect(p.x, p.y, s, s);
+      }
+      bt = 0;
+    };
+    const pm = e => { const r = c.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; };
+    const pl = () => { mx = my = -9999; };
+    const pd = e => { const r = c.getBoundingClientRect(); bt = { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    c.addEventListener('pointermove', pm); c.addEventListener('pointerleave', pl); c.addEventListener('pointerdown', pd);
+    const io = new IntersectionObserver(([en]) => { vis = en.isIntersecting; }); io.observe(c);
+    let to; const ro = new ResizeObserver(() => { clearTimeout(to); to = setTimeout(build, 120); }); ro.observe(c);
+    build();
+    if (document.fonts) document.fonts.load('800 100px Syne').then(build).catch(() => {});
+    if (REDUCE) { frame(performance.now()); cancelAnimationFrame(raf); }
+    else raf = requestAnimationFrame(frame);
+    return () => { cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); c.removeEventListener('pointermove', pm); c.removeEventListener('pointerleave', pl); c.removeEventListener('pointerdown', pd); };
+  }, []);
+  return html`<canvas ref=${ref} aria-hidden="true" data-cursor="Play"></canvas>`;
+};
+
+const Hero = ({ ready }) => {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
+  const p = useTransform(scrollYProgress, [0, 0.75], [0, 1]);
+  const fadeOut = useTransform(scrollYProgress, [0, 0.25], [1, 0]);
+  const lift = useTransform(scrollYProgress, [0, 0.25], [0, -60]);
+  const cap = useTransform(scrollYProgress, [0.55, 0.75, 0.95, 1], [0, 1, 1, 0.6]);
+  const capY = useTransform(scrollYProgress, [0.55, 0.8], [40, 0]);
+  return html`<section className="hero" id="top" ref=${ref}>
+    <h1 className="sr">SyncIntent</h1>
+    <div className="stage">
+      <${Particles} progress=${p} ready=${ready} />
+      <${motion.div} className="hk" style=${{ opacity: fadeOut }} initial=${{ opacity: 0 }} animate=${{ opacity: ready ? 1 : 0 }} transition=${{ delay: 0.6 }}>
+        <span>Full-stack product studio</span><span>Move your cursor · click to scatter</span>
+      </${motion.div}>
+      <${motion.div} className="hb" style=${{ opacity: fadeOut, y: lift }}>
+        <p className="htag serif" aria-label=${TAGLINE}>
+          ${TAGLINE.split(' ').map((w, i) => html`<span className="w" key=${i} aria-hidden="true"><${motion.span} initial=${{ y: '110%' }} animate=${{ y: ready ? '0%' : '110%' }}
+            transition=${{ duration: 1.2, ease, delay: 0.5 + i * 0.08 }}>${w}</${motion.span}></span>`)}
+        </p>
+        <${motion.div} className="scrollcue" initial=${{ opacity: 0 }} animate=${{ opacity: ready ? 1 : 0 }} transition=${{ delay: 1.2 }}>
+          <span>Scroll</span>
+          <span className="ln"><${motion.span} animate=${{ y: ['-100%', '200%'] }} transition=${{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }} /></span>
+        </${motion.div}>
+      </${motion.div}>
+      <${motion.p} className="gcap serif" style=${{ opacity: cap, y: capY }}>Scattered tools, one connected system.</${motion.p}>
+    </div>
+  </section>`;
+};
+
+/* ================= marquee that follows scroll speed and direction ================= */
+const Marquee = ({ words }) => {
+  const x = useMotionValue(0);
+  const { scrollY } = useScroll();
+  const vel = useSpring(useVelocity(scrollY), { damping: 50, stiffness: 400 });
+  const skew = useTransform(vel, [-3000, 0, 3000], [8, 0, -8]);
+  const track = useRef(null);
+  useEffect(() => {
+    if (REDUCE) return;
+    let raf, last = performance.now(), dir = 1;
+    const tick = t => {
+      const dt = Math.min((t - last) / 1000, 0.05); last = t;
+      const v = vel.get();
+      if (v < -5) dir = -1; else if (v > 5) dir = 1;
+      const w = track.current ? track.current.scrollWidth / 2 : 1;
+      let nx = x.get() - dir * (70 + Math.min(Math.abs(v) * 0.5, 1400)) * dt;
+      if (nx <= -w) nx += w; if (nx > 0) nx -= w;
+      x.set(nx); raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+  const row = words.map(([w, o], i) => html`<${React.Fragment} key=${i}><b className=${o ? 'o' : ''}>${w}</b><i>✕</i></${React.Fragment}>`);
+  return html`<div className="marq" aria-hidden="true"><${motion.div} ref=${track} className="track" style=${{ x, skewX: skew }}>${row}${row}</${motion.div}></div>`;
+};
+
+/* ================= scroll-lit words ================= */
+const LitWord = ({ w, prog, a, b, serif }) => {
+  const o = useTransform(prog, [a, b], [0.13, 1]);
+  const y = useTransform(prog, [a, b], [12, 0]);
+  return html`<${motion.span} className=${'w' + (serif ? ' serif' : '')} style=${{ opacity: o, y }}>${w}</${motion.span}>`;
+};
+const Lit = ({ text, prog, from = 0, to = 1 }) => {
+  const words = text.split(' ');
+  return words.map((raw, i) => {
+    const serif = raw.startsWith('*'); const w = raw.replace(/\*/g, '');
+    const a = from + (to - from) * (i / words.length), b = from + (to - from) * ((i + 1) / words.length);
+    return html`<${LitWord} key=${i} w=${w} prog=${prog} a=${a} b=${b} serif=${serif} />`;
+  });
+};
+
+const Manifesto = () => {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.45'] });
+  return html`<section className="band wrap mani" id="about" ref=${ref}>
+    <p className="label"><span className="dot"></span><${Scramble} text="Who we are" auto /></p>
+    <p className="txt" aria-label=${MANIFESTO.replace(/\*/g, '')}><${Lit} text=${MANIFESTO} prog=${scrollYProgress} /></p>
+  </section>`;
+};
+
+const Stats = () => html`<section className="wrap" style=${{ paddingBottom: 'clamp(80px,10vw,160px)' }}>
+  <div className="stats">
+    ${[['2,208', 'verified users on our platforms'], ['3', 'platforms built'], ['2', 'industry partners'], ['15+', 'roles in one ERP']].map(([v, t], i) => html`
+      <div className="stat" key=${t}><${Odo} value=${v} delay=${i * 0.1} /><p>${t}</p></div>`)}
+  </div>
+</section>`;
+
+/* ================= vision → mission circle wipe ================= */
+const Vision = () => {
+  const ref = useRef(null);
+  const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] });
+  const clip = useTransform(p, [0.4, 0.62], ['circle(0% at 50% 55%)', 'circle(75% at 50% 55%)']);
+  const vScale = useTransform(p, [0.4, 0.62], [1, 0.88]);
+  const ring = useTransform(p, [0.3, 0.4], [0, 1]);
+  return html`<section className="vm" id="vision" ref=${ref}>
+    <div className="stage">
+      <${motion.div} className="layer" style=${{ scale: vScale }}>
+        <span className="pill"><span className="dot"></span>Our vision</span>
+        <h3>Where we’re headed</h3>
+        <p><${Lit} text=${VISION} prog=${p} from=${0.02} to=${0.3} /></p>
+      </${motion.div}>
+      <${motion.div} aria-hidden="true" style=${{ position: 'absolute', left: '50%', top: '55%', width: 120, height: 120, marginLeft: -60, marginTop: -60, borderRadius: '50%', border: '1px solid #fff', opacity: ring, scale: ring }} />
+      <${motion.div} className="layer wht" style=${{ clipPath: clip }}>
+        <span className="pill"><span className="dot"></span>Our mission</span>
+        <h3>How we get there</h3>
+        <p><${Lit} text=${MISSION} prog=${p} from=${0.6} to=${0.92} /></p>
+      </${motion.div}>
+    </div>
+  </section>`;
+};
+
+/* ================= principles list ================= */
+const rowV = { rest: { color: '#fff' }, hover: { color: '#000' } };
+const flV = { rest: { scaleX: 0 }, hover: { scaleX: 1 } };
+const Principles = () => html`<section className="band wrap">
+  <p className="label"><span className="dot"></span><${Scramble} text="How we build" auto /></p>
+  <div className="rows">
+    ${PRINCIPLES.map(([h, t], i) => html`<${motion.div} className="row" key=${h} variants=${rowV} initial="rest" whileHover="hover" animate="rest"
+      transition=${{ duration: 0.4 }}>
+      <${motion.span} className="fl" variants=${flV} transition=${{ duration: 0.55, ease }} />
+      <${Mask} delay=${i * 0.08}><b>${h}</b></${Mask}>
+      <${motion.span} initial=${{ opacity: 0, x: 30 }} whileInView=${{ opacity: 1, x: 0 }} viewport=${{ once: true }} transition=${{ duration: 0.8, ease, delay: 0.2 + i * 0.08 }}>${t}</${motion.span}>
+    </${motion.div}>`)}
+  </div>
+</section>`;
+
+/* ================= work ================= */
+const Glyph = ({ kind }) => {
+  if (kind === 'compass') return html`<svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2">
+    <circle cx="100" cy="100" r="88" />
+    <${motion.circle} cx="100" cy="100" r="64" stroke-dasharray="3 8" animate=${{ rotate: 360 }} transition=${{ duration: 30, repeat: Infinity, ease: 'linear' }} style=${{ transformOrigin: '100px 100px' }} />
+    <${motion.g} style=${{ transformOrigin: '100px 100px' }} animate=${{ rotate: [0, 50, -30, 120, 0] }} transition=${{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}>
+      <path d="M100 30 L114 100 L100 170 L86 100 Z" fill="currentColor" fill-opacity=".15" /><path d="M100 30 L114 100 L86 100 Z" fill="currentColor" />
+    </${motion.g}>
+    <circle cx="100" cy="100" r="6" fill="currentColor" />
+    ${[0, 90, 180, 270].map(a => html`<line key=${a} x1="100" y1="6" x2="100" y2="20" transform=${`rotate(${a} 100 100)`} stroke-width="3" />`)}
+  </svg>`;
+  if (kind === 'grid') {
+    const cells = [];
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 6; c++) cells.push([r, c]);
+    return html`<svg viewBox="0 0 200 170" fill="none" stroke="currentColor" stroke-width="2">
+      ${cells.map(([r, c], i) => html`<${motion.rect} key=${i} x=${8 + c * 32} y=${8 + r * 32} width="24" height="24" rx="5" fill="currentColor"
+        animate=${{ fillOpacity: [0, 1, 1, 0] }} transition=${{ duration: 4.5, times: [0, 0.15, 0.8, 1], repeat: Infinity, delay: ((r * 6 + c) * 0.11) % 3.2 + (r % 2) * 0.3 }} />`)}
+    </svg>`;
+  }
+  return html`<svg viewBox="0 0 220 170" fill="none" stroke="currentColor" stroke-width="2">
+    ${[0, 1, 2].map(c => html`<rect key=${c} x=${6 + c * 72} y="6" width="64" height="158" rx="10" />`)}
+    ${[[0, 30], [0, 66], [1, 102], [2, 30], [2, 66]].map(([c, y], i) => html`<rect key=${i} x=${14 + c * 72} y=${y} width="48" height="28" rx="5" fill="currentColor" fill-opacity=".18" />`)}
+    <${motion.rect} y="122" width="48" height="28" rx="5" fill="currentColor"
+      animate=${{ x: [14, 14, 86, 86, 158, 158, 14], y: [122, 122, 30, 30, 102, 102, 122] }} transition=${{ duration: 6, repeat: Infinity, ease, times: [0, 0.15, 0.35, 0.5, 0.7, 0.85, 1] }} />
+  </svg>`;
+};
+
+const cardV = { rest: { color: '#fff' }, hover: { color: '#000' } };
+const fillV = { rest: { scaleY: 0 }, hover: { scaleY: 1 } };
+const arrowV = { rest: { rotate: 0 }, hover: { rotate: -45 } };
+const Card = ({ p, i, onOpen }) => {
+  const tilt = useTilt(9);
+  return html`<${motion.div} initial=${{ opacity: 0, y: 120, rotateX: 35 }} whileInView=${{ opacity: 1, y: 0, rotateX: 0 }} viewport=${{ once: true, amount: 0.2 }}
+    transition=${{ duration: 1.2, ease, delay: i * 0.14 }} style=${{ transformOrigin: '50% 100%' }}>
+    <${motion.button} className="card" layoutId=${'card-' + p.id} onClick=${() => onOpen(p.id)} data-cursor="Open"
+      style=${{ borderRadius: 28, ...tilt.style }} onPointerMove=${tilt.onPointerMove} onPointerLeave=${tilt.onPointerLeave}
+      variants=${cardV} initial="rest" animate="rest" whileHover="hover" whileFocus="hover" whileTap=${{ scale: 0.97 }}
+      transition=${{ duration: 0.45, ease }} aria-label=${'Open ' + p.name}>
+      <${motion.span} className="fill" variants=${fillV} transition=${{ duration: 0.55, ease }} />
+      <span><span className="chip"><span className="dot"></span>${p.status}</span></span>
+      <span className="glyph"><${Glyph} kind=${p.glyph} /></span>
+      <h3>${p.name}</h3>
+      <p className="line">${p.line}</p>
+      <span className="foot">
+        <span className="num">${p.headline[0]}<small>${p.headline[1]}</small></span>
+        <${motion.span} className="arrow" variants=${arrowV} transition=${{ duration: 0.4, ease }}><${Arrow} /></${motion.span}>
+      </span>
+    </${motion.button}>
+  </${motion.div}>`;
+};
+
+const Work = ({ onOpen }) => html`<section className="band wrap" id="work">
+  <div className="workhead">
+    <div>
+      <p className="label"><span className="dot"></span><${Scramble} text="Selected work" auto /></p>
+      <h2><${Mask}>Three platforms,</${Mask}><${Mask} delay=${0.1}><span className="serif" style=${{ fontWeight: 400 }}>in the wild.</span></${Mask}></h2>
+    </div>
+    <p>Tap a card to see the story.</p>
+  </div>
+  <div className="cards">${PROJECTS.map((p, i) => html`<${Card} key=${p.id} p=${p} i=${i} onOpen=${onOpen} />`)}</div>
+</section>`;
+
+/* ================= case study ================= */
+const SPOTS = [[-38, -30, -8], [30, -34, 6], [-30, 4, 4], [34, 8, -5], [-4, 30, -3]];
+const BeforeAfter = ({ p }) => {
+  const [after, setAfter] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setAfter(true), 1600); return () => clearTimeout(t); }, []);
+  return html`<div className="ba" aria-label=${'Before: ' + p.before.join(', ') + '. After: ' + p.name}>
+    ${p.before.map((b, i) => {
+      const [x, y, r] = SPOTS[i % SPOTS.length];
+      return html`<${motion.span} key=${b} className="bit" style=${{ x: '-50%', y: '-50%' }}
+        animate=${after ? { left: '50%', top: '50%', rotate: 0, scale: 0.2, opacity: 0 } : { left: 50 + x + '%', top: 50 + y + '%', rotate: r, scale: 1, opacity: 1 }}
+        transition=${{ duration: 0.8, ease, delay: after ? i * 0.06 : 0.1 + i * 0.05 }}>${b}</${motion.span}>`;
+    })}
+    <${motion.span} className="one" style=${{ x: '-50%', y: '-50%' }}
+      animate=${after ? { scale: 1, opacity: 1, rotate: 0 } : { scale: 0, opacity: 0, rotate: -10 }}
+      transition=${after ? { type: 'spring', stiffness: 260, damping: 14, delay: 0.5 } : { duration: 0.3 }}>${p.name}</${motion.span}>
+    <div className="toggle" role="group" aria-label="Before and after">
+      ${[['Before', false], ['After', true]].map(([t, v]) => html`<button key=${t} className=${after === v ? 'on' : ''} onClick=${() => setAfter(v)} aria-pressed=${after === v}>
+        ${after === v && html`<${motion.span} className="knob" layoutId=${'knob-' + p.id} transition=${{ type: 'spring', stiffness: 400, damping: 30 }} />`}<span>${t}</span></button>`)}
+    </div>
+  </div>`;
+};
+
+const item = { hidden: { opacity: 0, y: 30 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease } } };
+const list = { hidden: {}, show: { transition: { staggerChildren: 0.08, delayChildren: 0.35 } } };
+const Feat = ({ k, t }) => {
+  const tilt = useTilt(12);
+  return html`<${motion.div} className="feat" variants=${item} style=${tilt.style} onPointerMove=${tilt.onPointerMove} onPointerLeave=${tilt.onPointerLeave}
+    whileHover=${{ backgroundColor: '#fff', color: '#000' }}><${Icon} k=${k} /><b>${t}</b></${motion.div}>`;
+};
+
+const Panel = ({ p, onClose, onNext }) => {
+  const ref = useRef(null);
+  useEffect(() => {
+    const k = e => { if (e.key === 'Escape') onClose(); };
+    addEventListener('keydown', k); ref.current?.focus();
+    return () => removeEventListener('keydown', k);
+  }, []);
+  const next = PROJECTS[(PROJECTS.indexOf(p) + 1) % PROJECTS.length];
+  return html`
+    <${motion.div} className="scrim" initial=${{ opacity: 0 }} animate=${{ opacity: 0.85 }} exit=${{ opacity: 0 }} onClick=${onClose} />
+    <${motion.div} className="panel" layoutId=${'card-' + p.id} style=${{ borderRadius: 28 }} transition=${{ duration: 0.75, ease }} role="dialog" aria-modal="true" aria-label=${p.name}>
+      <${motion.button} ref=${ref} className="close" onClick=${onClose} aria-label="Close"
+        initial=${{ scale: 0, rotate: -90 }} animate=${{ scale: 1, rotate: 0 }} exit=${{ scale: 0 }} transition=${{ delay: 0.3, type: 'spring', stiffness: 300, damping: 20 }} whileHover=${{ rotate: 90 }}>
+        <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </${motion.button}>
+      <${motion.div} className="scroll" data-lenis-prevent="" variants=${list} initial="hidden" animate="show" exit=${{ opacity: 0, transition: { duration: 0.15 } }}>
+        <div className="pin">
+          <div className="ph">
+            <${motion.div} variants=${item}>
+              <span className="chip"><span className="dot"></span>${p.status}</span>
+              <h1>${p.name}</h1>
+              <p className="line">${p.line}</p>
+            </${motion.div}>
+            <${motion.div} variants=${item}><${BeforeAfter} p=${p} /></${motion.div}>
+          </div>
+          <${motion.div} className="pstats" variants=${item}>
+            ${p.stats.map(([v, t], i) => html`<div key=${t}><${Odo} value=${v} delay=${0.4 + i * 0.1} /><p>${t}</p></div>`)}
+          </${motion.div}>
+          <${motion.section} className="sec" variants=${item}><h4>What it does</h4>
+            <${motion.div} className="feats" variants=${list}>${p.feats.map(([k, t]) => html`<${Feat} key=${t} k=${k} t=${t} />`)}</${motion.div}>
+          </${motion.section}>
+          <${motion.section} className="sec" variants=${item}><h4>How it flows</h4>
+            <${motion.div} className="flow" variants=${{ hidden: {}, show: { transition: { staggerChildren: 0.15, delayChildren: 0.6 } } }}>
+              ${p.flow.map((s, i) => html`<${motion.div} className="step" key=${s} variants=${{ hidden: { opacity: 0, x: -20 }, show: { opacity: 1, x: 0 } }}>
+                <${motion.span} whileHover=${{ scale: 1.08 }}>${s}</${motion.span}>${i < p.flow.length - 1 && html`<${Arrow} />`}</${motion.div}>`)}
+            </${motion.div}>
+          </${motion.section}>
+          <${motion.section} className="sec" variants=${item}><h4>Built with</h4>
+            <div className="chips">${p.stack.map(x => html`<${motion.span} key=${x} whileHover=${{ y: -4, borderColor: '#fff' }}>${x}</${motion.span}>`)}</div>
+          </${motion.section}>
+          <${motion.div} className="pend" variants=${item}>
+            <button className="btn" onClick=${onClose}>All work</button>
+            <${Magnetic}><${motion.button} className="btn solid" onClick=${onNext}>Next: ${next.name} <${Arrow} /></${motion.button}></${Magnetic}>
+          </${motion.div}>
+        </div>
+      </${motion.div}>
+    </${motion.div}>`;
+};
+
+/* ================= contact + footer ================= */
+const Letter = ({ c, i }) => html`<${motion.span} className="l" initial=${{ y: '100%', opacity: 0 }} whileInView=${{ y: '0%', opacity: 1 }} viewport=${{ once: true }}
+  transition=${{ duration: 0.9, ease, delay: i * 0.035 }}
+  whileHover=${{ y: -24, rotate: i % 2 ? 8 : -8, transition: { type: 'spring', stiffness: 500, damping: 10 } }}>${c === ' ' ? '\u00a0' : c}</${motion.span}>`;
+
+const Contact = () => html`<section className="band wrap" id="contact">
+  <p className="label"><span className="dot"></span><${Scramble} text="Start a project" auto /></p>
+  <h2 aria-label="Let’s build yours.">
+    <span aria-hidden="true" style=${{ display: 'block' }}>${'Let’s build'.split('').map((c, i) => html`<${Letter} key=${i} c=${c} i=${i} />`)}</span>
+    <span aria-hidden="true" className="serif" style=${{ display: 'block', fontWeight: 400, letterSpacing: '-.03em' }}>${'yours.'.split('').map((c, i) => html`<${Letter} key=${i} c=${c} i=${i + 11} />`)}</span>
+  </h2>
+  <p className="intro">Tell us how your team works today. We’ll show you what one platform could look like.</p>
+  <${Magnetic} strength=${0.2}><${motion.a} className="mail syne" href="mailto:syncintent@gmail.com" whileHover=${{ x: 8 }}>syncintent@gmail.com <${Arrow} size=${26} /></${motion.a}></${Magnetic}>
+</section>`;
+
+const Footer = () => {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] });
+  const clip = useTransform(scrollYProgress, [0.1, 0.95], ['inset(0 100% 0 0)', 'inset(0 0% 0 0)']);
+  return html`<footer ref=${ref} className="wrap">
+    <div className="giant" aria-hidden="true"><span className="o">SyncIntent</span><${motion.span} className="f" style=${{ clipPath: clip }}>SyncIntent</${motion.span}></div>
+    <div className="bot"><span className="serif" style=${{ color: '#fff', fontSize: 22 }}>${TAGLINE}</span><span>© 2026 SyncIntent</span></div>
+  </footer>`;
+};
+
+/* ================= app ================= */
+const ids = PROJECTS.map(p => p.id);
+const App = () => {
+  const fromHash = () => { const h = location.hash.slice(1); return ids.includes(h) ? h : null; };
+  const [open, setOpen] = useState(fromHash);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    if (!REDUCE && window.Lenis) {
+      lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 1 });
+      const r = t => { lenis.raf(t); requestAnimationFrame(r); };
+      requestAnimationFrame(r);
+      lenis.stop();
+    }
+    const onClick = e => {
+      const a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a) return;
+      const el = document.querySelector(a.getAttribute('href'));
+      if (!el) return;
+      e.preventDefault();
+      if (lenis) lenis.scrollTo(el, { duration: 1.6 }); else el.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth' });
+    };
+    document.addEventListener('click', onClick);
+    const f = () => setOpen(fromHash());
+    addEventListener('hashchange', f);
+    return () => { document.removeEventListener('click', onClick); removeEventListener('hashchange', f); };
+  }, []);
+  useEffect(() => {
+    const lock = open || !ready;
+    if (lenis) lock ? lenis.stop() : lenis.start();
+    document.documentElement.style.overflow = lock ? 'hidden' : '';
+  }, [open, ready]);
+
+  const go = id => { setOpen(id); try { history.replaceState(null, '', id ? '#' + id : location.pathname + location.search); } catch (e) {} };
+  const p = PROJECTS.find(x => x.id === open);
+  return html`<${MotionConfig} reducedMotion="user">
+    <${Grain} /><${Cursor} />
+    <${Preloader} onDone=${() => setReady(true)} />
+    <${Nav} ready=${ready} />
+    <${ScrollBar} />
+    <main>
+      <${Hero} ready=${ready} />
+      <${Marquee} words=${[['Good skills', 0], ['good company', 1], ['Keep everyone in sync', 0]]} />
+      <${Manifesto} />
+      <${Stats} />
+      <${Vision} />
+      <${Principles} />
+      <${Marquee} words=${[['Selected work', 1], ['Shipped', 0], ['Used every day', 1]]} />
+      <${Work} onOpen=${go} />
+      <${Contact} />
+    </main>
+    <${Footer} />
+    <${AnimatePresence}>${p && html`<${Panel} key=${p.id} p=${p} onClose=${() => go(null)} onNext=${() => go(ids[(ids.indexOf(p.id) + 1) % ids.length])} />`}</${AnimatePresence}>
+  </${MotionConfig}>`;
+};
+const ScrollBar = () => {
+  const { scrollYProgress } = useScroll();
+  return html`<${motion.div} className="bar" style=${{ scaleX: useSpring(scrollYProgress, { stiffness: 120, damping: 30 }) }} />`;
+};
+
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App} />`);
+}
+</script>
+</body>
+</html>
